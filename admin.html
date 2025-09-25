@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       /* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Container for all cards */
+#container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Each admin card */
+#container .main {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+/* Hover effect for cards */
+#container .main:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Text inside cards */
+#container .main p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    margin: 10px 0;
+}
+
+/* Buttons inside cards */
+#container .main button {
+    padding: 8px 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Delete button style */
+#container .main button:nth-of-type(1) {
+    background: #e74c3c;
+    color: #fff;
+}
+
+#container .main button:nth-of-type(1):hover {
+    background: #c0392b;
+}
+
+/* Edit button style */
+#container .main button:nth-of-type(2) {
+    background: #3498db;
+    color: #fff;
+}
+
+#container .main button:nth-of-type(2):hover {
+    background: #2980b9;
+}
+
+/* Optional: Highlight ID */
+#container .main p:first-child {
+    font-weight: bold;
+    color: #555;
+}
+
+/* Responsive small screens */
+@media (max-width: 600px) {
+    #container {
+        grid-template-columns: 1fr;
+    }
+}
+input[type="text"],
+input[type="hidden"] {
+    width: 300px;
+    max-width: 100%;
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: 0.3s;
+    outline: none;
+    margin-left: 400px;
+}
+
+/* Input focus effect */
+input[type="text"]:focus,
+input[type="hidden"]:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+/* Save button styling */
+button {
+    background: #2ecc71;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 20px;
+     margin-left: 500px;
+}
+
+button:hover {
+    background: #27ae60;
+}
+    </style>
+</head>
+<body>
+    <input type="hidden" id="id"><br>
+    <input type="text" placeholder="Enter Name" id="name"><br>
+    <input type="text" placeholder="Enter imagelink" id="image"><br>
+    <button onclick="saveData()">Save Data</button>
+    <div id="container"></div>
+    <script src="./admin.js"></script>
+</body>
+</html>
